@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocrmypdf-hebrew"
+dynamic = ["version"]
+description = "OCRmyPDF plugin: Hebrew OCR (with embedded English and numbers) using the paddleocr-hebrew models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Rivok Labs", email = "ronen@rivoklabs.com" }]
+keywords = ["ocr", "hebrew", "ocrmypdf", "pdf", "rtl"]
+dependencies = [
+    "ocrmypdf>=17.14",
+    "paddleocr-hebrew>=0.1.2",
+    "onnxruntime>=1.18",
+    "huggingface_hub>=0.23",
+    "pydantic>=2",
+]
+
+[project.urls]
+Homepage = "https://github.com/RivoksLab/ocrmypdf-hebrew"
+Source = "https://github.com/RivoksLab/ocrmypdf-hebrew"
+Issues = "https://github.com/RivoksLab/ocrmypdf-hebrew/issues"
+Write-up = "https://rivoklabs.com/research/hebrew-ocr"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pdfminer.six", "python-bidi"]
+
+[project.entry-points.ocrmypdf]
+hebrew = "ocrmypdf_hebrew"
+
+[project.scripts]
+hebrew-tess-order = "ocrmypdf_hebrew.tessorder:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ocrmypdf_hebrew.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Hebrew word list for the text-layer check (from tesseract-ocr/langdata_lstm, Apache-2.0)
+ocrmypdf_hebrew = ["data/*.txt.gz"]

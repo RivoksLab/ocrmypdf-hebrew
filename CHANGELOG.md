@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.1.0 (2026-11-19)
+
+First release.
+
+- **The paddleocr-hebrew engine.** With `-l heb` (or `heb+eng`), OCRmyPDF reads pages with the
+  paddleocr-hebrew models in place of Tesseract. Options: `--hebrew-pipeline word|line`,
+  `--hebrew-rec-mode cascade|nrtr|ctc`, `--hebrew-models DIR` and `--hebrew-no-rejoin`.
+  Long numbers that the detector cut in two are joined and read again.
+- **`--hebrew-tess-order`.** OCRmyPDF's own Tesseract runs, with any `-l`, and the word order of
+  Hebrew lines that contain English or numbers is corrected. On 20 synthetic pages the sidecar
+  error rate goes from 17.8% to 7.9% with stock `heb+eng`, and from 10.8% to 2.7% with heb_rivok.
+  Variants: `--hebrew-order-cells` and `--hebrew-order-conservative`.
+- **`hebrew-tess-order`**, the same fix as a command-line filter for Tesseract's TSV or hOCR.
+- **`--hebrew-reocr-broken`** with `--skip-text`: re-OCRs only the pages of a born-digital PDF
+  whose Hebrew text layer is broken.
+
+Needs OCRmyPDF 17.14.0 or later, which fixed three bugs in how right-to-left text is written into
+the PDF (#1781, #1782, #1783), and paddleocr-hebrew 0.1.2 or later.
