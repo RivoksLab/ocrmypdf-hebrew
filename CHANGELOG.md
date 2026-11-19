@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-11-19)
+
+- Fixed: with no `--hebrew-models`, a Hugging Face cache holding only part of the model repo's
+  latest revision (for example just the README, fetched by another tool) made every page fail
+  with "det.onnx ... File doesn't exist". The plugin now checks the cached folder and downloads
+  the models when files are missing. Fresh installs were not affected.
+
 ## 0.1.0 (2026-11-19)
 
 First release.

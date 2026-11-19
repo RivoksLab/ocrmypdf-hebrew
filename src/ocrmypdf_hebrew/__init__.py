@@ -32,7 +32,7 @@ Tesseract's TSV/hOCR: ``hebrew-tess-order`` (``ocrmypdf_hebrew.tessorder``).
 """
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 import logging
 import os
@@ -203,12 +203,26 @@ def models_dir(override: Optional[str], allow_download: bool = False) -> str:
         return str(p)
     from huggingface_hub import snapshot_download
     try:
-        return snapshot_download(repo_id=HF_REPO, allow_patterns=HF_PATTERNS, local_files_only=True)
-    except Exception:
-        if not allow_download:
-            raise
-        log.info("Downloading Hebrew OCR models from huggingface.co/%s (one time)", HF_REPO)
-        return snapshot_download(repo_id=HF_REPO, allow_patterns=HF_PATTERNS)
+        cached = snapshot_download(repo_id=HF_REPO, allow_patterns=HF_PATTERNS, local_files_only=True)
+        # The cache can hold a partial snapshot of the latest revision (for example only the
+        # README, fetched by another tool); local_files_only does not check for our files.
+        if _models_complete(cached):
+            return cached
+        err: Exception = FileNotFoundError(f"incomplete model cache: {cached}")
+    except Exception as e:
+        err = e
+    if not allow_download:
+        raise err
+    log.info("Downloading Hebrew OCR models from huggingface.co/%s (one time)", HF_REPO)
+    return snapshot_download(repo_id=HF_REPO, allow_patterns=HF_PATTERNS)
+
+
+def _models_complete(d: str) -> bool:
+    """True if a model folder has the charset and a non-empty folder for each model we use."""
+    p = Path(d)
+    return (p / "charset_v2f.txt").is_file() and all(
+        (p / sub).is_dir() and any((p / sub).iterdir())
+        for sub in (pat.split("/")[0] for pat in HF_PATTERNS if pat.endswith("/*")))
 
 
 @lru_cache(maxsize=2)
