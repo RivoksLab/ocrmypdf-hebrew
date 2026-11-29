@@ -1,7 +1,8 @@
 # ocrmypdf-hebrew
 
 An [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) plugin for Hebrew documents, including
-Hebrew with English words and numbers.
+Hebrew with English words and numbers. By [Rivok Labs](https://rivoklabs.com); how the engines it
+uses compare with other free Hebrew OCR: the [Hebrew OCR benchmark](https://rivoklabs.com/research/hebrew-ocr-benchmark?ref=github).
 
 It offers three things:
 
