@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "ocrmypdf-hebrew: an OCRmyPDF plugin for Hebrew documents"
+message: "If you use this software, please cite this repository."
+type: software
+authors:
+  - name: "Rivok Labs"
+    website: "https://rivoklabs.com"
+repository-code: "https://github.com/RivoksLab/ocrmypdf-hebrew"
+license: Apache-2.0
+version: "0.1.1"
+date-released: "2026-11-19"
+keywords:
+  - Hebrew
+  - OCR
+  - OCRmyPDF
+  - PDF
+  - right-to-left
+  - bidirectional text
+  - Tesseract
+  - PaddleOCR
+abstract: >-
+  An OCRmyPDF plugin for Hebrew documents, including Hebrew with English words and numbers. It
+  reads pages with the paddleocr-hebrew models in place of Tesseract, or keeps Tesseract and
+  corrects the word order of Hebrew lines that contain English or numbers.
+references:
+  - type: software
+    title: "paddleocr-hebrew"
+    authors:
+      - name: "Rivok Labs"
+    doi: "10.5281/zenodo.22163990"
+    repository-code: "https://github.com/RivoksLab/paddleocr-hebrew"

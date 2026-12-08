@@ -14,6 +14,18 @@ It offers three things:
 - **`hebrew-tess-order`**, the same word-order fix as a command-line filter for Tesseract's TSV
   or hOCR output.
 
+## If you use this, please credit
+
+A line like this in your README, docs or About page is all we ask:
+
+```text
+Uses ocrmypdf-hebrew by Rivok Labs (https://github.com/RivoksLab/ocrmypdf-hebrew)
+```
+
+To cite it, use [CITATION.cff](https://github.com/RivoksLab/ocrmypdf-hebrew/blob/main/CITATION.cff).
+The OCR models it runs are [paddleocr-hebrew](https://github.com/RivoksLab/paddleocr-hebrew)
+(DOI [10.5281/zenodo.22163990](https://doi.org/10.5281/zenodo.22163990)).
+
 ## Install
 
 ```bash
