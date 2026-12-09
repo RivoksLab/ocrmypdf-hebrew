@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (2026-12-09)
+
+- NOTICE credits the bundled word list: `data/hebrew_words.txt.gz` is derived from
+  tesseract-ocr/langdata_lstm `heb/heb.wordlist` (Apache License 2.0).
+- NOTICE is shipped in the package (license-files), with a credit line and how to cite.
+
 ## 0.1.1 (2026-11-19)
 
 - Fixed: with no `--hebrew-models`, a Hugging Face cache holding only part of the model repo's

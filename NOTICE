@@ -5,3 +5,5 @@ If you use or redistribute this work, please keep this NOTICE and credit it, for
   Uses ocrmypdf-hebrew by Rivok Labs (https://github.com/RivoksLab/ocrmypdf-hebrew)
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+data/hebrew_words.txt.gz is derived from tesseract-ocr/langdata_lstm heb/heb.wordlist (Apache License 2.0).
