@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.3 (2026-12-25)
+## 0.1.3 (2026-12-26)
 
 - Needs paddleocr-hebrew below version 2. Version 2 will have a different interface, which this plugin
   doesn't use yet. Nothing else changed.
