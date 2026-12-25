@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (not released yet)
+
+- Needs paddleocr-hebrew below version 2. Version 2 will have a different interface, which this plugin
+  doesn't use yet. Nothing else changed.
+
 ## 0.1.2 (2026-12-09)
 
 - NOTICE credits the bundled word list: `data/hebrew_words.txt.gz` is derived from

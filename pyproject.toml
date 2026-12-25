@@ -14,7 +14,7 @@ authors = [{ name = "Rivok Labs", email = "ronen@rivoklabs.com" }]
 keywords = ["ocr", "hebrew", "ocrmypdf", "pdf", "rtl"]
 dependencies = [
     "ocrmypdf>=17.14",
-    "paddleocr-hebrew>=0.1.2",
+    "paddleocr-hebrew>=0.1.2,<2",
     "onnxruntime>=1.18",
     "huggingface_hub>=0.23",
     "pydantic>=2",
